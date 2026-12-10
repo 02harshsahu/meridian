@@ -114,7 +114,7 @@
     const live = ps.filter((p) => p.status !== 'done');
     return html`<div class="view"><${LifeHead} title="Personal projects" action=${html`<button class="btn sm ink" onClick=${() => ui.create('project', { area: 'personal', category: 'learning', status: 'active' })}><${Icon} n="plus" s=${15} />Project</button>`} />
       <div class="pgrid">${live.map((p) => {
-        const c = M.catOf(p.category) || cats[cats.length - 1] || { label: 'Other', icon: 'folder', color: '#7b8597' };
+        const c = M.catOf(p.category) || cats[cats.length - 1] || { label: 'Other', icon: 'folder', color: '#8C84A3' };
         const pr = M.projectProgress(p.id);
         const mon = (p.sessions || []).filter((s) => s.date.slice(0, 7) === T.slice(0, 7)).reduce((a, s) => a + (+s.min || 0), 0);
         const last = (p.sessions || []).map((s) => s.date).sort().pop();

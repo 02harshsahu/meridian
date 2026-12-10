@@ -1,5 +1,5 @@
 /* Meridian service worker: keeps the app shell available offline. Data lives in the page (localStorage). */
-const CACHE = 'meridian-v1';
+const CACHE = 'meridian-v2';
 const SHELL = ['./', './index.html', './css/app.css', './manifest.webmanifest', './js/vendor/htm-preact.umd.js', './js/core.js', './js/store.js', './js/brain.js', './js/ui.js', './js/views-home.js', './js/views-work.js', './js/views-life.js', './js/app.js', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

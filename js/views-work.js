@@ -145,7 +145,7 @@
     const open = leads.filter((l) => M.OPEN_STAGES.includes(l.stage));
     const total = open.reduce((a, l) => a + (+l.value || 0), 0) || 1;
     const stages = M.STAGES.filter((s) => showLost || s.id !== 'lost');
-    const COL = { idea: '#a29bea', reached: '#8a80e4', talks: '#6a5fd6', proposal: '#4c41b8', won: '#2c9d72', lost: '#9aa1ad' };
+    const COL = { idea: '#D6CFF0', reached: '#ADA2E0', talks: '#8274C7', proposal: '#6B5BB5', won: '#2A9488', lost: '#B3ADC4' };
     return html`<div class="view">
       <${WorkHead} title="Pipeline" action=${html`<button class="btn sm ink" onClick=${() => ui.create('lead', { followUp: addDays(T, 2) })}><${Icon} n="plus" s=${15} />Opportunity</button>`} />
       <div class="funnel">

@@ -145,7 +145,7 @@
     }
     document.documentElement.dataset.sky = s;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = { dawn: '#f5b39a', day: '#7cc6e6', dusk: '#e98a6a', night: '#16224a' }[s];
+    if (meta) meta.content = { dawn: '#F4D06F', day: '#9DD9D2', dusk: '#FF8811', night: '#392F5A' }[s];
   };
 
   /* ---------- platform: claude.ai artifact, Claude desktop app, or installable web app ---------- */
@@ -197,13 +197,13 @@
     c.width = c.height = size;
     const x = c.getContext('2d'), s = size / 32;
     const g = x.createLinearGradient(0, 0, 0, size);
-    g.addColorStop(0, '#f6a05a'); g.addColorStop(1, '#cf5579');
+    g.addColorStop(0, '#FF8811'); g.addColorStop(1, '#F4D06F');
     x.fillStyle = g;
     x.beginPath(); x.roundRect ? x.roundRect(0, 0, size, size, 7 * s) : x.rect(0, 0, size, size); x.fill();
-    x.strokeStyle = '#2b0f1a'; x.lineWidth = 2.2 * s; x.lineCap = 'round';
+    x.strokeStyle = '#392F5A'; x.lineWidth = 2.2 * s; x.lineCap = 'round';
     x.setLineDash([1.5 * s, 3.6 * s]); x.beginPath(); x.arc(16 * s, 22 * s, 10 * s, Math.PI, 0); x.stroke();
     x.setLineDash([]); x.lineWidth = 2 * s; x.beginPath(); x.moveTo(5 * s, 22 * s); x.lineTo(27 * s, 22 * s); x.stroke();
-    x.fillStyle = '#fff1cf'; x.beginPath(); x.arc(21.5 * s, 14.5 * s, 3.4 * s, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#FFF8F0'; x.beginPath(); x.arc(21.5 * s, 14.5 * s, 3.4 * s, 0, Math.PI * 2); x.fill();
     return c.toDataURL('image/png');
   }
 

@@ -26,21 +26,23 @@
     { id: 'colleague', label: 'Colleague' }, { id: 'service', label: 'Service' }, { id: 'other', label: 'Other' },
   ];
   M.MOODS = [
-    { v: 1, label: 'Rough', sky: 'Storm', color: '#5b6a92' },
-    { v: 2, label: 'Low', sky: 'Overcast', color: '#93a6be' },
-    { v: 3, label: 'Okay', sky: 'Clear', color: '#6cc3c1' },
-    { v: 4, label: 'Good', sky: 'Sunny', color: '#f2bf45' },
-    { v: 5, label: 'Great', sky: 'Radiant', color: '#f07f4f' },
+    { v: 1, label: 'Rough', sky: 'Storm', color: '#6E62A8' },
+    { v: 2, label: 'Low', sky: 'Overcast', color: '#A49CC0' },
+    { v: 3, label: 'Okay', sky: 'Clear', color: '#9DD9D2' },
+    { v: 4, label: 'Good', sky: 'Sunny', color: '#F4D06F' },
+    { v: 5, label: 'Great', sky: 'Radiant', color: '#FF8811' },
   ];
   M.HABIT_ICONS = ['leaf', 'flame', 'book', 'heart', 'droplet', 'moon', 'sun', 'pen', 'pin', 'sparkles'];
-  M.PALETTE = ['#2b7bb9', '#e8694a', '#2c9d72', '#c24d86', '#d8962a', '#6a5fd6', '#13a3a3', '#8a6d3b', '#d14b5a', '#5a7d2a'];
+  M.PALETTE = ['#FF8811', '#E0A81E', '#2A9488', '#6B5BB5', '#C8566F', '#3F7CAC', '#4E9A5B', '#7FB8B0', '#B5651D', '#8A6FB8'];
+  // colours from the first palette, mapped onto the new one for data saved before the change
+  const OLD2NEW = { '#2b7bb9': '#6B5BB5', '#e8694a': '#FF8811', '#2c9d72': '#2A9488', '#c24d86': '#C8566F', '#d8962a': '#E0A81E', '#6a5fd6': '#6B5BB5', '#13a3a3': '#3F7CAC', '#8a6d3b': '#B5651D', '#d14b5a': '#C8566F', '#5a7d2a': '#4E9A5B', '#3f7fd9': '#6B5BB5', '#e0874a': '#FF8811', '#7a5fcf': '#8A6FB8', '#7b8597': '#8C84A3', '#5b6a92': '#8A6FB8' };
   const DEFAULT_CATS = [
-    { id: 'learning', label: 'Learning', icon: 'grad', color: '#3f7fd9' },
-    { id: 'writing', label: 'Writing', icon: 'pen', color: '#c24d86' },
-    { id: 'home', label: 'Home', icon: 'home', color: '#e0874a' },
-    { id: 'health', label: 'Health', icon: 'heart', color: '#2c9d72' },
-    { id: 'creative', label: 'Creative', icon: 'sparkles', color: '#7a5fcf' },
-    { id: 'other', label: 'Other', icon: 'folder', color: '#7b8597' },
+    { id: 'learning', label: 'Learning', icon: 'grad', color: '#6B5BB5' },
+    { id: 'writing', label: 'Writing', icon: 'pen', color: '#C8566F' },
+    { id: 'home', label: 'Home', icon: 'home', color: '#FF8811' },
+    { id: 'health', label: 'Health', icon: 'heart', color: '#2A9488' },
+    { id: 'creative', label: 'Creative', icon: 'sparkles', color: '#8A6FB8' },
+    { id: 'other', label: 'Other', icon: 'folder', color: '#8C84A3' },
   ];
   const DEFAULT_FEELINGS = ['Calm', 'Grateful', 'Focused', 'Energised', 'Proud', 'Hopeful', 'Loved', 'Content', 'Excited', 'Anxious', 'Tired', 'Stressed', 'Frustrated', 'Lonely', 'Sad', 'Overwhelmed'];
 
@@ -90,7 +92,7 @@
     if (type === 'lead') Object.assign(base, { name: '', stage: 'idea', value: '', notes: '', touches: [] });
     if (type === 'person') Object.assign(base, { name: '', relation: 'friend', cadence: 0, notes: '', history: [] });
     if (type === 'note') Object.assign(base, { title: '', body: '', area: 'personal', pinned: false });
-    if (type === 'habit') Object.assign(base, { name: '', icon: 'leaf', color: '#2c9d72', when: 'morning', days: [0, 1, 2, 3, 4, 5, 6], target: '', log: {} });
+    if (type === 'habit') Object.assign(base, { name: '', icon: 'leaf', color: '#2A9488', when: 'morning', days: [0, 1, 2, 3, 4, 5, 6], target: '', log: {} });
     return S.put({ ...base, ...fields });
   };
   S.remove = (id) => {
@@ -246,6 +248,7 @@
       S.sync = 'cloud';
     }
     S.items.settings = { ...defaultSettings(), ...(S.items.settings || {}) };
+    if (!fromCache) S.migrate();
     saveLocal();
     emit();
   }
@@ -268,9 +271,19 @@
     } catch (e) { clearTimeout(timer); S.sync = 'error'; emit(); }
   };
 
+  S.migrate = () => {
+    if (S.mode !== 'live') return;
+    const st = S.st();
+    if ((st.paletteV || 1) >= 2) return;
+    const m = (c) => (c && OLD2NEW[c.toLowerCase()]) || c;
+    for (const id in S.items) { const it = S.items[id]; if (id !== 'settings' && it.color && m(it.color) !== it.color) S.put({ ...it, color: m(it.color) }); }
+    S.setSettings({ paletteV: 2, categories: (st.categories || []).map((c) => ({ ...c, color: m(c.color) })), spaces: (st.spaces || []).map((x) => ({ ...x, color: m(x.color) })) });
+  };
+
   /* ---------- lifecycle ---------- */
   S.boot = () => {
     if (!loadLocal()) { S.items = makeSamples(); S.mode = 'demo'; }
+    S.migrate();
     emit();
   };
   S.start = (keep) => {
@@ -326,10 +339,10 @@
     put('person', { id: 'pp-tom', name: 'Tom Becker', relation: 'other', email: 'tom@kitelabs.example', cadence: 0 });
 
     // clients and work projects
-    put('client', { id: 'c-northwind', name: 'Northwind Studio', contact: 'Sara Kim', personId: 'pp-sara', status: 'active', color: '#2b7bb9', rate: 'Fixed fee', notes: 'Architecture studio. Decisions go through Sara; invoices to accounts@.' });
-    put('client', { id: 'c-bluepeak', name: 'Bluepeak Fitness', contact: 'Daniel Ortiz', personId: 'pp-dan', status: 'active', color: '#13a3a3', rate: 'Hourly', notes: 'Gym chain, 4 locations. Weekly check-in on Mondays.' });
-    put('client', { id: 'c-lotus', name: 'Lotus & Leaf Café', contact: 'Meera Iyer', personId: 'pp-meera', status: 'active', color: '#2c9d72', rate: 'Fixed fee', notes: '' });
-    put('client', { id: 'c-orbit', name: 'Orbit Books', contact: '', status: 'past', color: '#8a6d3b', notes: 'Happy past client: ask for a testimonial.' });
+    put('client', { id: 'c-northwind', name: 'Northwind Studio', contact: 'Sara Kim', personId: 'pp-sara', status: 'active', color: '#6B5BB5', rate: 'Fixed fee', notes: 'Architecture studio. Decisions go through Sara; invoices to accounts@.' });
+    put('client', { id: 'c-bluepeak', name: 'Bluepeak Fitness', contact: 'Daniel Ortiz', personId: 'pp-dan', status: 'active', color: '#2A9488', rate: 'Hourly', notes: 'Gym chain, 4 locations. Weekly check-in on Mondays.' });
+    put('client', { id: 'c-lotus', name: 'Lotus & Leaf Café', contact: 'Meera Iyer', personId: 'pp-meera', status: 'active', color: '#E0A81E', rate: 'Fixed fee', notes: '' });
+    put('client', { id: 'c-orbit', name: 'Orbit Books', contact: '', status: 'past', color: '#B5651D', notes: 'Happy past client: ask for a testimonial.' });
     put('project', { id: 'p-nw-site', name: 'Website redesign', area: 'work', clientId: 'c-northwind', status: 'active', start: D(-24), due: D(9), value: 6800, notes: 'Homepage, projects index, studio page, contact.' });
     put('project', { id: 'p-bp-onb', name: 'App onboarding flow', area: 'work', clientId: 'c-bluepeak', status: 'active', start: D(-14), due: D(4), value: 4200 });
     put('project', { id: 'p-ll-brand', name: 'Menu & brand kit', area: 'work', clientId: 'c-lotus', status: 'active', start: D(-6), due: D(21), value: 2600 });
@@ -398,11 +411,11 @@
       for (let i = 70; i >= 1; i--) if (rnd() < p + (i < 9 ? 0.15 : 0)) { const d = D(-i); if (!f.days || f.days.includes(dow(d))) log[d] = 1; }
       return put('habit', { log, ...f });
     };
-    habit({ id: 'h-med', name: 'Meditate', target: '10 min', icon: 'leaf', color: '#2c9d72', when: 'morning', days: [0, 1, 2, 3, 4, 5, 6] }, 0.78).log[T] = 1;
-    habit({ id: 'h-ex', name: 'Exercise', target: '30 min', icon: 'flame', color: '#e8694a', when: 'morning', days: [1, 2, 3, 4, 5, 6] }, 0.7);
-    habit({ id: 'h-read', name: 'Read', target: '20 pages', icon: 'book', color: '#6a5fd6', when: 'evening', days: [0, 1, 2, 3, 4, 5, 6] }, 0.72);
-    habit({ id: 'h-water', name: 'Drink 2 L of water', target: '', icon: 'droplet', color: '#13a3a3', when: 'anytime', days: [0, 1, 2, 3, 4, 5, 6] }, 0.6).log[T] = 1;
-    habit({ id: 'h-screens', name: 'No screens after 10 pm', target: '', icon: 'moon', color: '#5b6a92', when: 'evening', days: [0, 1, 2, 3, 4, 5, 6] }, 0.5);
+    habit({ id: 'h-med', name: 'Meditate', target: '10 min', icon: 'leaf', color: '#2A9488', when: 'morning', days: [0, 1, 2, 3, 4, 5, 6] }, 0.78).log[T] = 1;
+    habit({ id: 'h-ex', name: 'Exercise', target: '30 min', icon: 'flame', color: '#FF8811', when: 'morning', days: [1, 2, 3, 4, 5, 6] }, 0.7);
+    habit({ id: 'h-read', name: 'Read', target: '20 pages', icon: 'book', color: '#6B5BB5', when: 'evening', days: [0, 1, 2, 3, 4, 5, 6] }, 0.72);
+    habit({ id: 'h-water', name: 'Drink 2 L of water', target: '', icon: 'droplet', color: '#3F7CAC', when: 'anytime', days: [0, 1, 2, 3, 4, 5, 6] }, 0.6).log[T] = 1;
+    habit({ id: 'h-screens', name: 'No screens after 10 pm', target: '', icon: 'moon', color: '#8A6FB8', when: 'evening', days: [0, 1, 2, 3, 4, 5, 6] }, 0.5);
 
     // journal
     const texts = {
