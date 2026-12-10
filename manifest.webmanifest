@@ -1,0 +1,24 @@
+{
+  "name": "Meridian life planner",
+  "short_name": "Meridian",
+  "description": "One calm place for work, life, habits and the little things you'd otherwise forget.",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#ffffff",
+  "theme_color": "#7cc6e6",
+  "orientation": "any",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "./#today" },
+    { "name": "Calendar", "url": "./#calendar" },
+    { "name": "Journal", "url": "./#journal" },
+    { "name": "Wrap up the day", "url": "./#review" }
+  ]
+}

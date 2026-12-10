@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meridian life planner</title>
+<meta name="claude:search" content="A personal and professional life planner: today view drawn as the sun's path, a calendar of everything, clients, projects and a sales pipeline for finding new work, plus personal tasks, people to call, notes, habits and a mood journal. Add things in plain words, get nudges about what you might be forgetting, and close each workday with a wrap-up review. Ambient sky colours that follow the time of day, like a calm mix of a to-do app, CRM and daily journal.">
+<meta name="description" content="Meridian: one calm place for work, life, habits and the little things you'd otherwise forget.">
+<meta name="theme-color" content="#7cc6e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meridian">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications"]}</script>
+</head>
+<body>
+<div id="root"><div id="boot" class="boot"><svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".12"/><path d="M6 22a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.5 3.6"/><circle cx="21.5" cy="14.5" r="3.4" fill="#fff2bf"/><path d="M5 22h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Meridian</span></div></div>
+<script>
+  (function () {
+    var h = new Date().getHours() + new Date().getMinutes() / 60;
+    document.documentElement.dataset.sky = h < 5 ? 'night' : h < 8.5 ? 'dawn' : h < 16.5 ? 'day' : h < 20 ? 'dusk' : 'night';
+  })();
+</script>
+<script src="js/vendor/htm-preact.umd.js"></script>
+<script src="js/core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views-home.js"></script>
+<script src="js/views-work.js"></script>
+<script src="js/views-life.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
