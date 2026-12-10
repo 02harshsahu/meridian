@@ -281,6 +281,7 @@
           <${M.Fld} label="Workday ends"><${M.TimeIn} value=${st.dayEnd} onChange=${(v) => set({ dayEnd: v || '18:00' })} /><//>
           <${M.Fld} label="End-of-day wrap-up at"><${M.TimeIn} value=${st.wrapTime} onChange=${(v) => set({ wrapTime: v || '18:00' })} /><//>
           <div class="fld"><span class="lbl">Work days</span><${M.Days} value=${st.workdays || []} onChange=${(v) => set({ workdays: v })} /></div>
+          <div class="fld wide"><span class="lbl">Appearance</span><${Seg} small value=${M.getMode()} onChange=${(v) => M.setMode(v)} options=${[{ v: 'auto', label: 'Match my device' }, { v: 'light', label: 'Light', icon: 'sun' }, { v: 'dark', label: 'Dark', icon: 'moon' }]} /></div>
           <div class="fld wide"><span class="lbl">Ambient sky</span><${Seg} small value=${st.sky || 'auto'} onChange=${(v) => { set({ sky: v }); M.applySky(); }} options=${[{ v: 'auto', label: 'Follow the time' }, { v: 'dawn', label: 'Dawn' }, { v: 'day', label: 'Day' }, { v: 'dusk', label: 'Dusk' }, { v: 'night', label: 'Night' }]} /></div>
         </div><//>
 

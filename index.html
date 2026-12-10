@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meridian life planner</title>
-<meta name="claude:search" content="A personal and professional life planner: today view drawn as the sun's path, a calendar of everything, clients, projects and a sales pipeline for finding new work, plus personal tasks, people to call, notes, habits and a mood journal. Add things in plain words, get nudges about what you might be forgetting, and close each workday with a wrap-up review. Ambient sky colours that follow the time of day, like a calm mix of a to-do app, CRM and daily journal.">
+<meta name="claude:search" content="A personal and professional life planner: today view drawn as the sun's path, a calendar of everything, clients, projects and a sales pipeline for finding new work, plus personal tasks, people to call, notes, habits and a mood journal. Add things in plain words, get nudges about what you might be forgetting, and close each workday with a wrap-up review. Ambient sky colours that follow the time of day, with a light and dark mode switch, like a calm mix of a to-do app, CRM and daily journal.">
 <meta name="description" content="Meridian: one calm place for work, life, habits and the little things you'd otherwise forget.">
 <meta name="theme-color" content="#9DD9D2">
 <meta name="color-scheme" content="light dark">
@@ -27,6 +27,7 @@
   (function () {
     var h = new Date().getHours() + new Date().getMinutes() / 60;
     document.documentElement.dataset.sky = h < 5 ? 'night' : h < 8.5 ? 'dawn' : h < 16.5 ? 'day' : h < 20 ? 'dusk' : 'night';
+    try { var m = localStorage.getItem('meridian.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.mode = m; } catch (e) {}
   })();
 </script>
 <script src="js/vendor/htm-preact.umd.js"></script>

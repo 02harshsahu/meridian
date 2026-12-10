@@ -54,7 +54,7 @@
     const r = ui.route;
     const T = today();
     return html`<aside class="side" aria-label="Main">
-      <div class="brand"><${Mark} /><span>Meridian</span></div>
+      <div class="brand"><${Mark} /><span>Meridian</span><span class="grow"></span><${ThemeBtn} /></div>
       <button class="side-cap" onClick=${() => ui.set({ capture: { k: Date.now() } })}><${Icon} n="plus" s=${17} w=${2.2} /><span>Add anything</span><kbd>N</kbd></button>
       <button class="side-search" onClick=${() => ui.set({ palette: true })}><${Icon} n="search" s=${16} /><span>Search</span><kbd>${navigator.platform && /Mac/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd></button>
       <nav>${M.NAV.filter((n) => !n.hideSide && (!n.key || nav[n.key] !== false)).map((n) => n.group
@@ -73,10 +73,17 @@
     return html`<i class=${`sync ${t[0]}`} title=${t[1]} aria-label=${t[1]}></i>`;
   };
 
+  const ThemeBtn = () => {
+    const d = M.isDark();
+    const label = d ? 'Switch to light mode' : 'Switch to dark mode';
+    return html`<button class="icon-btn theme-btn" aria-label=${label} title=${label} onClick=${M.toggleMode}><${Icon} n=${d ? 'sun' : 'moon'} /></button>`;
+  };
+
   function Top() {
     return html`<div class="topbar">
       <a class="tb-brand" href="#today"><${Mark} s=${24} /><span>Meridian</span></a>
       <span class="grow"></span>
+      <${ThemeBtn} />
       <button class="icon-btn" aria-label="Search" onClick=${() => ui.set({ palette: true })}><${Icon} n="search" /></button>
       <button class="icon-btn" aria-label="Wrap up the day" onClick=${() => ui.set({ wrap: true })}><${Icon} n="sunset" /></button>
       <a class="icon-btn" aria-label="Settings" href="#preferences"><${Icon} n="sliders" /></a>
@@ -135,6 +142,27 @@
     <${M.Drawer} /><${M.Capture} /><${M.Palette} /><${M.Wrap} /><${Welcome} /><${M.Toasts} />`;
   }
 
+  /* ---------- light / dark mode: auto follows the device (or Claude's theme) ---------- */
+  const MKEY = 'meridian.mode';
+  M.getMode = () => {
+    const m = S.st().mode;
+    if (m) return m;
+    try { return localStorage.getItem(MKEY) || 'auto'; } catch (e) { return 'auto'; }
+  };
+  M.isDark = () => {
+    const m = M.getMode();
+    if (m !== 'auto') return m === 'dark';
+    const th = document.documentElement.dataset.theme;
+    return th === 'dark' || (th !== 'light' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+  };
+  M.setMode = (m) => {
+    try { localStorage.setItem(MKEY, m); } catch (e) {}
+    S.setSettings({ mode: m });
+    M.applySky();
+  };
+  M.toggleMode = () => M.setMode(M.isDark() ? 'light' : 'dark');
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { M.applySky(); S.emit(); }); } catch (e) {}
+
   /* ---------- ambient sky ---------- */
   M.applySky = () => {
     const st = S.st();
@@ -145,8 +173,10 @@
     }
     document.documentElement.dataset.sky = s;
     const meta = document.querySelector('meta[name="theme-color"]');
-    const th = document.documentElement.dataset.theme;
-    const dark = th === 'dark' || (th !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    const mode = M.getMode();
+    if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode;
+    else delete document.documentElement.dataset.mode;
+    const dark = M.isDark();
     if (meta) meta.content = (dark ? { dawn: '#584D2F', day: '#3C4C49', dusk: '#613A13', night: '#0E0D0C' } : { dawn: '#F4D06F', day: '#9DD9D2', dusk: '#FF8811', night: '#DED8EE' })[s];
   };
 
