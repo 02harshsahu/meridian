@@ -145,7 +145,9 @@
     }
     document.documentElement.dataset.sky = s;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = { dawn: '#F4D06F', day: '#9DD9D2', dusk: '#FF8811', night: '#392F5A' }[s];
+    const th = document.documentElement.dataset.theme;
+    const dark = th === 'dark' || (th !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (meta) meta.content = (dark ? { dawn: '#584D2F', day: '#3C4C49', dusk: '#613A13', night: '#0E0D0C' } : { dawn: '#F4D06F', day: '#9DD9D2', dusk: '#FF8811', night: '#DED8EE' })[s];
   };
 
   /* ---------- platform: claude.ai artifact, Claude desktop app, or installable web app ---------- */
